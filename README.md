@@ -22,6 +22,14 @@ If you want to set up the toolchain, compile `llama.cpp`, and run the offline be
 git clone [https://github.com/Rohit-singh64/Edge-LLM-on-Android.git](https://github.com/Rohit-singh64/Edge-LLM-on-Android.git)
 cd Edge-LLM-on-Android
 chmod +x scripts/*.sh
+mkdir -p build && cd build
+cmake .. \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DGGML_NATIVE=ON \
+    -DGGML_LTO=OFF \
+    -DLLAMA_BUILD_TESTS=OFF \
+    -DLLAMA_BUILD_EXAMPLES=ON \
+    -DLLAMA_CURL=OFF
 
 ## 🚀 Method 2: Step-by-Step Manual Build (From Source)
 If you want to understand or customize each compilation and optimization step manually inside Termux (ARM64):
